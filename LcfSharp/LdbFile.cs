@@ -270,7 +270,7 @@ namespace LcfSharp
         /// <param name="path">The file path of the database.</param>
         /// <param name="file">The file data.</param>
         /// <param name="encodingType">The string encoding type.</param>
-        public static void Save( string path, LmuFile file, LcfEncodingType encodingType = LcfEncodingType.WesternEurope1252 )
+        public static void Save( string path, LdbFile file, LcfEncodingType encodingType = LcfEncodingType.WesternEurope1252 )
         {
             using ( var stream = File.OpenWrite( path ) )
             {
