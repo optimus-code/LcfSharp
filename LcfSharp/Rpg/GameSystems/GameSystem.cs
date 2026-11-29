@@ -423,9 +423,9 @@ namespace LcfSharp.Rpg.GameSystems
         }
 
         /// <summary>
-        /// The selected battle condition.
+        /// The condition selected in the database editor.
         /// </summary>
-        public GameSystemBattleCondition SelectedCondition
+        public int SelectedCondition
         {
             get;
             set;

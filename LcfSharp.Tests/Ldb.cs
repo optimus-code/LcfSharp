@@ -184,20 +184,36 @@ namespace LcfSharp.Tests
         [DataRow( "RPG_RT_rw.ldb" )]
         public void RoundTrip( string file )
         {
+            ExecuteRoundTrip( file, LcfEncodingType.WesternEurope1252 );
+        }
+
+        /// <summary>
+        /// Checks that ldb fixtures round-trip without byte changes.
+        /// </summary>
+        /// <param name="file">The fixture file name.</param>
+        [TestMethod]
+        [DataRow( "RPG_RT_ww.ldb" )]
+        public void RoundTripJP( string file )
+        {
+            ExecuteRoundTrip( file, LcfEncodingType.JapaneseShiftJis );
+        }
+
+        private void ExecuteRoundTrip( string file, LcfEncodingType encodingType )
+        {
             var sourceBuffer = File.ReadAllBytes( Path.Combine( "Data", file ) );
             var source = LdbFile.Load( Path.Combine( "Data", file ) );
             byte[] buffer;
 
             using ( var ms = new MemoryStream( ) )
             {
-                LcfSerialiser.Serialise( ms, source, new LcfSerialiserOptions { Format = LcfFormat.LDB } );
+                LcfSerialiser.Serialise( ms, source, new LcfSerialiserOptions { Format = LcfFormat.LDB, EncodingType = encodingType } );
                 buffer = ms.ToArray( );
             }
 
             LdbFile result;
             using ( var ms = new MemoryStream( buffer ) )
             {
-                result = LcfSerialiser.Deserialise<LdbFile>( ms, new LcfSerialiserOptions { Format = LcfFormat.LDB } );
+                result = LcfSerialiser.Deserialise<LdbFile>( ms, new LcfSerialiserOptions { Format = LcfFormat.LDB, EncodingType = encodingType } );
             }
             Assert.AreEqual( source.Version, result.Version );
             Assert.AreEqual( source.Actors.Count, result.Actors.Count );
