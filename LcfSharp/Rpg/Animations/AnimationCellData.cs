@@ -94,7 +94,7 @@ namespace LcfSharp.Rpg.Animations
         {
             get;
             set;
-        }
+        } = 100;
 
         /// <summary>
         /// The red tone value of the cell.
